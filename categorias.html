@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorias - MODELO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== CATEGORIAS SPECIFIC STYLES ===== */
+        .categorias-hero {
+            margin-top: 70px;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #FFF5F5 0%, #F0FFFE 50%, #FFF8F0 100%);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .categorias-hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(255,107,107,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .categorias-hero-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .categorias-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .categorias-hero h1 span {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .categorias-hero p {
+            color: #636E72;
+            font-size: 1.15rem;
+            line-height: 1.7;
+        }
+
+        /* ===== MAIN CATEGORIES GRID ===== */
+        .main-categories {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .main-categories-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .categories-mega-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .category-mega-card {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            height: 450px;
+            cursor: pointer;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+            transition: all 0.5s;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .category-mega-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s ease;
+        }
+
+        .category-mega-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.15);
+        }
+
+        .category-mega-card:hover::before {
+            transform: scale(1.1);
+        }
+
+        .category-mega-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 40%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cat-masculino::before { background-image: url('https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=800&h=600&fit=crop'); }
+        .cat-feminino::before { background-image: url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&h=600&fit=crop'); }
+        .cat-acessorios::before { background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&h=600&fit=crop'); }
+        .cat-calcados::before { background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&h=600&fit=crop'); }
+
+        .category-mega-content {
+            position: relative;
+            z-index: 2;
+            padding: 2.5rem;
+            color: white;
+            width: 100%;
+        }
+
+        .category-mega-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .category-mega-card:hover .category-mega-icon {
+            background: rgba(255,107,107,0.8);
+            transform: scale(1.1);
+        }
+
+        .category-mega-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-mega-count {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-mega-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1.8rem;
+            background: white;
+            color: #2D3436;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .category-mega-link:hover {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            color: white;
+            gap: 1.2rem;
+        }
+
+        .category-mega-link i {
+            transition: transform 0.3s;
+        }
+
+        .category-mega-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* ===== SUBCATEGORIES ===== */
+        .subcategories-section {
+            padding: 4rem 0;
+            background: #F8F9FA;
+        }
+
+        .subcategories-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .subcategory-block {
+            margin-bottom: 4rem;
+        }
+
+        .subcategory-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .subcategory-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .subcategory-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #2D3436;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .subcategory-title-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        .icon-masculino { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .icon-feminino { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .icon-acessorios { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .icon-calcados { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+
+        .subcategory-pills {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .subcategory-pill {
+            padding: 0.6rem 1.4rem;
+            background: white;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #636E72;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .subcategory-pill:hover {
+            border-color: #FF6B6B;
+            color: #FF6B6B;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,107,107,0.1);
+        }
+
+        .subcategory-pill.active {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 5px 20px rgba(255,107,107,0.2);
+        }
+
+        /* ===== CATEGORY PRODUCTS ===== */
+        .category-products {
+            padding: 3rem 0 5rem;
+            background: white;
+        }
+
+        .category-products-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .section-tab {
+            padding: 0.8rem 2rem;
+            background: #F8F9FA;
+            border: 2px solid transparent;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #636E72;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .section-tab:hover {
+            background: white;
+            border-color: #FF6B6B;
+            color: #FF6B6B;
+        }
+
+        .section-tab.active {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 5px 20px rgba(255,107,107,0.25);
+        }
+
+        /* ===== SIZE GUIDE BANNER ===== */
+        .size-guide-banner {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #2D3436 0%, #3D4649 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .size-guide-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,107,107,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .size-guide-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .size-guide-content {
+            color: white;
+        }
+
+        .size-guide-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .size-guide-content p {
+            color: #aaa;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .size-guide-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .size-guide-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .size-guide-feature-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: rgba(255,107,107,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FF6B6B;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .size-guide-feature-text {
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+
+        .size-guide-visual {
+            display: flex;
+            justify-content: center;
+        }
+
+        .size-guide-image {
+            max-width: 100%;
+            border-radius: 25px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        /* ===== STYLES SECTION ===== */
+        .styles-section {
+            padding: 5rem 0;
+            background: #F8F9FA;
+        }
+
+        .styles-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .style-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .style-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .style-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .style-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .style-card:hover .style-image img {
+            transform: scale(1.1);
+        }
+
+        .style-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .style-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2D3436;
+            margin-bottom: 0.3rem;
+        }
+
+        .style-count {
+            font-size: 0.85rem;
+            color: #636E72;
+        }
+
+        /* ===== BRANDS BY CATEGORY ===== */
+        .brands-category {
+            padding: 4rem 0;
+            background: white;
+            text-align: center;
+        }
+
+        .brands-category-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .brands-category h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #2D3436;
+        }
+
+        .brands-category-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+
+        .brand-category-item {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #2D3436;
+            opacity: 0.25;
+            letter-spacing: 3px;
+            transition: all 0.3s;
+        }
+
+        .brand-category-item:hover {
+            opacity: 0.6;
+            transform: scale(1.05);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .categories-mega-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-mega-card {
+                height: 350px;
+            }
+
+            .size-guide-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .size-guide-features {
+                max-width: 500px;
+                margin: 0 auto 2rem;
+            }
+
+            .styles-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .category-mega-card {
+                height: 300px;
+            }
+
+            .category-mega-title {
+                font-size: 1.8rem;
+            }
+
+            .subcategory-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .subcategory-pills {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                width: 100%;
+                padding-bottom: 0.5rem;
+            }
+
+            .subcategory-pill {
+                white-space: nowrap;
+            }
+
+            .section-tabs {
+                gap: 0.5rem;
+            }
+
+            .section-tab {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+
+            .styles-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+
+            .style-image {
+                height: 160px;
+            }
+
+            .size-guide-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .categories-mega-grid {
+                gap: 1rem;
+            }
+
+            .category-mega-card {
+                height: 280px;
+                border-radius: 20px;
+            }
+
+            .category-mega-content {
+                padding: 1.5rem;
+            }
+
+            .category-mega-title {
+                font-size: 1.5rem;
+            }
+
+            .styles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">MODELO</a>
+            <button class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Início</a></li>
+                <li><a href="catalogo.html" class="nav-link">Catálogo</a></li>
+                <li><a href="novidades.html" class="nav-link">Novidades</a></li>
+                <li><a href="categorias.html" class="nav-link active">Categorias</a></li>
+                <li><a href="sobre.html" class="nav-link">Sobre</a></li>
+                <li><a href="logar.html" class="nav-link active">logar</a></li>
+                 <li><a href="carrinho.html" class="nav-link active">carrinho</a></li>
+              
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="nav-icon"><i class="fas fa-search"></i></a>
+                <a href="#" class="nav-icon"><i class="fas fa-user"></i></a>
+                <a href="carrinho.html" class="nav-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CATEGORIAS HERO -->
+    <section class="categorias-hero">
+        <div class="categorias-hero-inner">
+            <h1>Explore as <span>Categorias</span></h1>
+            <p>Descubra nossas coleções organizadas por estilo. De peças básicas a statement items, encontre exatamente o que você procura.</p>
+        </div>
+    </section>
+
+    <!-- MAIN CATEGORIES -->
+    <section class="main-categories">
+        <div class="main-categories-inner">
+            <div class="categories-mega-grid">
+                
+                <!-- Masculino -->
+                <div class="category-mega-card cat-masculino" onclick="window.location.href='catalogo.html'">
+                    <div class="category-mega-content">
+                        <div class="category-mega-icon">
+                            <i class="fas fa-mars"></i>
+                        </div>
+                        <h2 class="category-mega-title">Masculino</h2>
+                        <p class="category-mega-count">124 produtos disponíveis</p>
+                        <span class="category-mega-link">
+                            Explorar Categoria <i class="fas fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Feminino -->
+                <div class="category-mega-card cat-feminino" onclick="window.location.href='catalogo.html'">
+                    <div class="category-mega-content">
+                        <div class="category-mega-icon">
+                            <i class="fas fa-venus"></i>
+                        </div>
+                        <h2 class="category-mega-title">Feminino</h2>
+                        <p class="category-mega-count">186 produtos disponíveis</p>
+                        <span class="category-mega-link">
+                            Explorar Categoria <i class="fas fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Acessórios -->
+                <div class="category-mega-card cat-acessorios" onclick="window.location.href='catalogo.html'">
+                    <div class="category-mega-content">
+                        <div class="category-mega-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h2 class="category-mega-title">Acessórios</h2>
+                        <p class="category-mega-count">92 produtos disponíveis</p>
+                        <span class="category-mega-link">
+                            Explorar Categoria <i class="fas fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Calçados -->
+                <div class="category-mega-card cat-calcados" onclick="window.location.href='catalogo.html'">
+                    <div class="category-mega-content">
+                        <div class="category-mega-icon">
+                            <i class="fas fa-shoe-prints"></i>
+                        </div>
+                        <h2 class="category-mega-title">Calçados</h2>
+                        <p class="category-mega-count">78 produtos disponíveis</p>
+                        <span class="category-mega-link">
+                            Explorar Categoria <i class="fas fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SUBCATEGORIES -->
+    <section class="subcategories-section">
+        <div class="subcategories-inner">
+            
+            <!-- Masculino Subcategories -->
+            <div class="subcategory-block">
+                <div class="subcategory-header">
+                    <h3 class="subcategory-title">
+                        <span class="subcategory-title-icon icon-masculino"><i class="fas fa-mars"></i></span>
+                        Masculino
+                    </h3>
+                    <div class="subcategory-pills">
+                        <button class="subcategory-pill active">Todas</button>
+                        <button class="subcategory-pill">Camisetas</button>
+                        <button class="subcategory-pill">Camisas</button>
+                        <button class="subcategory-pill">Calças</button>
+                        <button class="subcategory-pill">Jaquetas</button>
+                        <button class="subcategory-pill">Bermudas</button>
+                        <button class="subcategory-pill">Underwear</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feminino Subcategories -->
+            <div class="subcategory-block">
+                <div class="subcategory-header">
+                    <h3 class="subcategory-title">
+                        <span class="subcategory-title-icon icon-feminino"><i class="fas fa-venus"></i></span>
+                        Feminino
+                    </h3>
+                    <div class="subcategory-pills">
+                        <button class="subcategory-pill active">Todas</button>
+                        <button class="subcategory-pill">Vestidos</button>
+                        <button class="subcategory-pill">Blusas</button>
+                        <button class="subcategory-pill">Saias</button>
+                        <button class="subcategory-pill">Calças</button>
+                        <button class="subcategory-pill">Jaquetas</button>
+                        <button class="subcategory-pill">Lingerie</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acessórios Subcategories -->
+            <div class="subcategory-block">
+                <div class="subcategory-header">
+                    <h3 class="subcategory-title">
+                        <span class="subcategory-title-icon icon-acessorios"><i class="fas fa-gem"></i></span>
+                        Acessórios
+                    </h3>
+                    <div class="subcategory-pills">
+                        <button class="subcategory-pill active">Todas</button>
+                        <button class="subcategory-pill">Relógios</button>
+                        <button class="subcategory-pill">Óculos</button>
+                        <button class="subcategory-pill">Bolsas</button>
+                        <button class="subcategory-pill">Cintos</button>
+                        <button class="subcategory-pill">Joias</button>
+                        <button class="subcategory-pill">Carteiras</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calçados Subcategories -->
+            <div class="subcategory-block">
+                <div class="subcategory-header">
+                    <h3 class="subcategory-title">
+                        <span class="subcategory-title-icon icon-calcados"><i class="fas fa-shoe-prints"></i></span>
+                        Calçados
+                    </h3>
+                    <div class="subcategory-pills">
+                        <button class="subcategory-pill active">Todas</button>
+                        <button class="subcategory-pill">Tênis</button>
+                        <button class="subcategory-pill">Botas</button>
+                        <button class="subcategory-pill">Sapatos</button>
+                        <button class="subcategory-pill">Sandálias</button>
+                        <button class="subcategory-pill">Chinelos</button>
+                        <button class="subcategory-pill">Mocassins</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CATEGORY PRODUCTS -->
+    <section class="category-products">
+        <div class="category-products-inner">
+            <div class="section-header">
+                <h2 class="section-title">Destaques por Categoria</h2>
+                <p class="section-subtitle">Os mais vendidos de cada categoria</p>
+            </div>
+
+            <div class="section-tabs">
+                <button class="section-tab active" onclick="switchTab(this, 'masculino')">Masculino</button>
+                <button class="section-tab" onclick="switchTab(this, 'feminino')">Feminino</button>
+                <button class="section-tab" onclick="switchTab(this, 'acessorios')">Acessórios</button>
+                <button class="section-tab" onclick="switchTab(this, 'calcados')">Calçados</button>
+            </div>
+
+            <div class="products-grid" id="tabContent">
+                <!-- Product 1 -->
+                <div class="product-card" data-category="masculino">
+                    <div class="product-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=500&fit=crop" alt="Jaqueta" class="product-image">
+                        <span class="product-badge badge-novo">Novo</span>
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="toggleLike(this)"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Masculino</div>
+                        <h3 class="product-name"><a href="produto.html">Jaqueta Oversized Premium</a></h3>
+                        <div class="product-price-row">
+                            <span class="price-current">R$ 299,90</span>
+                            <span class="price-old">R$ 399,90</span>
+                        </div>
+                        <button class="btn-add-cart" onclick="addToCart(this, 'Jaqueta Oversized Premium')">
+                            <i class="fas fa-shopping-bag"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card" data-category="masculino">
+                    <div class="product-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1621072156002-e2fccdc0b176?w=400&h=500&fit=crop" alt="Camiseta" class="product-image">
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="toggleLike(this)"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Masculino</div>
+                        <h3 class="product-name"><a href="produto.html">Camiseta Premium Basic</a></h3>
+                        <div class="product-price-row">
+                            <span class="price-current">R$ 159,90</span>
+                        </div>
+                        <button class="btn-add-cart" onclick="addToCart(this, 'Camiseta Premium Basic')">
+                            <i class="fas fa-shopping-bag"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card" data-category="feminino">
+                    <div class="product-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=500&fit=crop" alt="Vestido" class="product-image">
+                        <span class="product-badge badge-off">-30%</span>
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="toggleLike(this)"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Feminino</div>
+                        <h3 class="product-name"><a href="produto.html">Vestido Elegante Flow</a></h3>
+                        <div class="product-price-row">
+                            <span class="price-current">R$ 189,90</span>
+                            <span class="price-old">R$ 269,90</span>
+                        </div>
+                        <button class="btn-add-cart" onclick="addToCart(this, 'Vestido Elegante Flow')">
+                            <i class="fas fa-shopping-bag"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card" data-category="feminino">
+                    <div class="product-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400&h=500&fit=crop" alt="Blazer" class="product-image">
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="toggleLike(this)"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Feminino</div>
+                        <h3 class="product-name"><a href="produto.html">Blazer Estruturado Rose</a></h3>
+                        <div class="product-price-row">
+                            <span class="price-current">R$ 249,90</span>
+                            <span class="price-old">R$ 312,90</span>
+                        </div>
+                        <button class="btn-add-cart" onclick="addToCart(this, 'Blazer Estruturado Rose')">
+                            <i class="fas fa-shopping-bag"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIZE GUIDE BANNER -->
+    <section class="size-guide-banner">
+        <div class="size-guide-inner">
+            <div class="size-guide-content">
+                <h2>Guia de Tamanhos</h2>
+                <p>Encontre o tamanho perfeito com nosso guia completo. Medidas precisas para cada categoria de produto.</p>
+                <div class="size-guide-features">
+                    <div class="size-guide-feature">
+                        <div class="size-guide-feature-icon"><i class="fas fa-ruler"></i></div>
+                        <span class="size-guide-feature-text">Tabela de medidas detalhada</span>
+                    </div>
+                    <div class="size-guide-feature">
+                        <div class="size-guide-feature-icon"><i class="fas fa-tshirt"></i></div>
+                        <span class="size-guide-feature-text">Conversão internacional</span>
+                    </div>
+                    <div class="size-guide-feature">
+                        <div class="size-guide-feature-icon"><i class="fas fa-shoe-prints"></i></div>
+                        <span class="size-guide-feature-text">Medidor de pés digital</span>
+                    </div>
+                    <div class="size-guide-feature">
+                        <div class="size-guide-feature-icon"><i class="fas fa-question-circle"></i></div>
+                        <span class="size-guide-feature-text">Suporte especializado</span>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary btn-lg">
+                    <i class="fas fa-ruler-combined"></i> Ver Guia Completo
+                </a>
+            </div>
+            <div class="size-guide-visual">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=500&h=600&fit=crop" alt="Guia de Tamanhos" class="size-guide-image"
+                     onerror="this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&h=600&fit=crop'; this.onerror=null;">
+            </div>
+        </div>
+    </section>
+
+    <!-- STYLES SECTION -->
+    <section class="styles-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Estilos em Destaque</h2>
+                <p class="section-subtitle">Encontre seu estilo perfeito</p>
+            </div>
+
+            <div class="styles-grid">
+                <div class="style-card" onclick="window.location.href='catalogo.html'">
+                    <div class="style-image">
+                        <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=400&h=300&fit=crop" alt="Casual"
+                             onerror="this.src='https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&h=300&fit=crop'; this.onerror=null;">
+                    </div>
+                    <div class="style-info">
+                        <h3 class="style-name">Casual</h3>
+                        <p class="style-count">45 produtos</p>
+                    </div>
+                </div>
+
+                <div class="style-card" onclick="window.location.href='catalogo.html'">
+                    <div class="style-image">
+                        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&h=300&fit=crop" alt="Streetwear"
+                             onerror="this.src='https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=400&h=300&fit=crop'; this.onerror=null;">
+                    </div>
+                    <div class="style-info">
+                        <h3 class="style-name">Streetwear</h3>
+                        <p class="style-count">32 produtos</p>
+                    </div>
+                </div>
+
+                <div class="style-card" onclick="window.location.href='catalogo.html'">
+                    <div class="style-image">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=300&fit=crop" alt="Elegante"
+                             onerror="this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&h=300&fit=crop'; this.onerror=null;">
+                    </div>
+                    <div class="style-info">
+                        <h3 class="style-name">Elegante</h3>
+                        <p class="style-count">28 produtos</p>
+                    </div>
+                </div>
+
+                <div class="style-card" onclick="window.location.href='catalogo.html'">
+                    <div class="style-image">
+                        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&h=300&fit=crop" alt="Esportivo"
+                             onerror="this.src='https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&h=300&fit=crop'; this.onerror=null;">
+                    </div>
+                    <div class="style-info">
+                        <h3 class="style-name">Esportivo</h3>
+                        <p class="style-count">36 produtos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRANDS BY CATEGORY -->
+    <section class="brands-category">
+        <div class="brands-category-inner">
+            <h3>Marcas por Categoria</h3>
+            <div class="brands-category-grid">
+                <span class="brand-category-item">ZARA</span>
+                <span class="brand-category-item">H&M</span>
+                <span class="brand-category-item">NIKE</span>
+                <span class="brand-category-item">ADIDAS</span>
+                <span class="brand-category-item">PUMA</span>
+                <span class="brand-category-item">VERSACE</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter-section">
+        <div class="newsletter-content reveal">
+            <h2>Fique por Dentro</h2>
+            <p>Receba em primeira mão as novidades, tendências e ofertas exclusivas direto no seu e-mail.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); subscribeNewsletter(this);">
+                <input type="email" placeholder="Digite seu melhor e-mail..." required>
+                <button type="submit">Inscrever-se</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">MODELO</a>
+                <p class="footer-desc">Moda que expressa quem você é. Coleções exclusivas para quem não tem medo de ser autêntico. feito por GABIZERAA</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-links-col">
+                <h4 class="footer-heading">Loja</h4>
+                <ul class="footer-links">
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="novidades.html">Novidades</a></li>
+                    <li><a href="categorias.html">Categorias</a></li>
+                    <li><a href="#">Ofertas</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-col">
+                <h4 class="footer-heading">Suporte</h4>
+                <ul class="footer-links">
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Envio</a></li>
+                    <li><a href="#">Devoluções</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-col">
+                <h4 class="footer-heading">Empresa</h4>
+                <ul class="footer-links">
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="#">Carreiras</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Sustentabilidade</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 2026 MODELO. Todos os direitos reservados.</p>
+            <p>Desenvolvido com 💜 para você</p>
+        </div>
+    </footer>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // Mobile Menu
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Header scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // Tab Switch
+        function switchTab(btn, category) {
+            document.querySelectorAll('.section-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            
+            // Aqui você faria a troca real dos produtos via AJAX
+            // Por enquanto apenas mostra o toast
+            showToast(`Mostrando produtos: ${category.charAt(0).toUpperCase() + category.slice(1)}`, 'info');
+        }
+
+        // Subcategory Pills
+        document.querySelectorAll('.subcategory-pill').forEach(pill => {
+            pill.addEventListener('click', function() {
+                const parent = this.closest('.subcategory-pills');
+                parent.querySelectorAll('.subcategory-pill').forEach(p => p.classList.remove('active'));
+                this.classList.add('active');
+                showToast(`Filtrando: ${this.textContent}`, 'info');
+            });
+        });
+
+        // Like / Wishlist
+        function toggleLike(btn) {
+            btn.classList.toggle('liked');
+            const isLiked = btn.classList.contains('liked');
+            showToast(isLiked ? 'Adicionado aos favoritos!' : 'Removido dos favoritos', isLiked ? 'success' : 'info');
+        }
+
+        // Add to Cart
+        function addToCart(btn, productName) {
+            btn.classList.add('added');
+            btn.innerHTML = '<i class="fas fa-check"></i> Adicionado!';
+            
+            const badge = document.querySelector('.cart-badge');
+            badge.textContent = parseInt(badge.textContent) + 1;
+            
+            showToast(`${productName} adicionado ao carrinho!`, 'success');
+            
+            setTimeout(() => {
+                btn.classList.remove('added');
+                btn.innerHTML = '<i class="fas fa-shopping-bag"></i> Adicionar';
+            }, 2000);
+        }
+
+        // Newsletter Subscribe
+        function subscribeNewsletter(form) {
+            const btn = form.querySelector('button');
+            const original = btn.textContent;
+            btn.textContent = 'Inscrito! ✓';
+            btn.style.background = '#2A9D8F';
+            btn.style.color = 'white';
+            showToast('Bem-vindo! Você receberá nossas novidades em breve.', 'success');
+            form.reset();
+            setTimeout(() => {
+                btn.textContent = original;
+                btn.style.background = '';
+                btn.style.color = '';
+            }, 3000);
+        }
+
+        // Toast
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
+            
+            toast.innerHTML = `
+                <i class="fas ${icon} toast-icon"></i>
+                <span class="toast-message">${message}</span>
+                <button class="toast-close" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>
+            `;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(30px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.category-mega-card, .style-card, .product-card').forEach((el, i) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = `all 0.6s ease ${i * 0.1}s`;
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

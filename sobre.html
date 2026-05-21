@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós - MODELO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== SOBRE SPECIFIC STYLES ===== */
+        .sobre-hero {
+            margin-top: 70px;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #FFF5F5 0%, #F0FFFE 50%, #FFF8F0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sobre-hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(255,107,107,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .sobre-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(78,205,196,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .sobre-hero-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sobre-hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .sobre-hero-content h1 span {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sobre-hero-content p {
+            font-size: 1.15rem;
+            color: #636E72;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .sobre-stats {
+            display: flex;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .sobre-stat {
+            text-align: center;
+        }
+
+        .sobre-stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .sobre-stat-label {
+            font-size: 0.9rem;
+            color: #636E72;
+            margin-top: 0.5rem;
+        }
+
+        .sobre-hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .sobre-hero-image {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .sobre-floating-badge {
+            position: absolute;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .badge-fundada {
+            top: 10%;
+            right: 0;
+            animation-delay: 0s;
+        }
+
+        .badge-premio {
+            bottom: 15%;
+            left: -20px;
+            animation-delay: 2s;
+        }
+
+        /* ===== STORY SECTION ===== */
+        .story-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .story-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .story-image-wrap {
+            position: relative;
+        }
+
+        .story-image-main {
+            width: 100%;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+        }
+
+        .story-image-secondary {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 250px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border: 5px solid white;
+        }
+
+        .story-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #2D3436;
+        }
+
+        .story-content p {
+            color: #636E72;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .story-quote {
+            padding: 1.5rem 2rem;
+            border-left: 4px solid #FF6B6B;
+            background: #FFF5F5;
+            border-radius: 0 15px 15px 0;
+            margin: 2rem 0;
+        }
+
+        .story-quote p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #2D3436;
+            margin: 0;
+        }
+
+        .story-quote cite {
+            display: block;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            color: #636E72;
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* ===== VALUES SECTION ===== */
+        .values-section {
+            padding: 5rem 0;
+            background: #F8F9FA;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .value-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            transition: all 0.4s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1.5rem;
+            color: white;
+        }
+
+        .value-icon-autenticidade { background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%); }
+        .value-icon-sustentabilidade { background: linear-gradient(135deg, #4ECDC4 0%, #2A9D8F 100%); }
+        .value-icon-inclusividade { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .value-icon-inovacao { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+
+        .value-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2D3436;
+            margin-bottom: 0.8rem;
+        }
+
+        .value-desc {
+            font-size: 0.95rem;
+            color: #636E72;
+            line-height: 1.6;
+        }
+
+        /* ===== MISSION VISION ===== */
+        .mission-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #2D3436 0%, #3D4649 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-section::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,107,107,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .mission-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mission-card, .vision-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 3rem;
+            color: white;
+        }
+
+        .mission-card h3, .vision-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mission-card h3 i, .vision-card h3 i {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            background: rgba(255,107,107,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: #FF6B6B;
+        }
+
+        .vision-card h3 i {
+            background: rgba(78,205,196,0.2);
+            color: #4ECDC4;
+        }
+
+        .mission-card p, .vision-card p {
+            color: #aaa;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* ===== TEAM SECTION ===== */
+        .team-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .team-card {
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .team-card:hover .team-image img {
+            transform: scale(1.1);
+        }
+
+        .team-social {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .team-card:hover .team-social {
+            opacity: 1;
+        }
+
+        .team-social a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2D3436;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .team-social a:hover {
+            background: #FF6B6B;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .team-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2D3436;
+            margin-bottom: 0.3rem;
+        }
+
+        .team-role {
+            font-size: 0.9rem;
+            color: #FF6B6B;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-bio {
+            font-size: 0.9rem;
+            color: #636E72;
+            line-height: 1.6;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline-section {
+            padding: 5rem 0;
+            background: #F8F9FA;
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, #FF6B6B, #4ECDC4);
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            position: relative;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 4px solid #FF6B6B;
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -42px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -42px;
+        }
+
+        .timeline-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .timeline-item:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .timeline-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FF6B6B;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2D3436;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.95rem;
+            color: #636E72;
+            line-height: 1.6;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .testimonial-card {
+            background: #F8F9FA;
+            padding: 2.5rem;
+            border-radius: 25px;
+            position: relative;
+            transition: all 0.4s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .testimonial-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #FF6B6B;
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            color: #636E72;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .testimonial-info h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #2D3436;
+        }
+
+        .testimonial-info p {
+            font-size: 0.85rem;
+            color: #636E72;
+        }
+
+        .testimonial-stars {
+            color: #FFC107;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+        }
+
+        /* ===== PARTNERS ===== */
+        .partners-section {
+            padding: 4rem 0;
+            background: #F8F9FA;
+            text-align: center;
+        }
+
+        .partners-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .partners-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            color: #2D3436;
+        }
+
+        .partners-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+
+        .partner-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2D3436;
+            opacity: 0.2;
+            letter-spacing: 3px;
+            transition: all 0.3s;
+        }
+
+        .partner-logo:hover {
+            opacity: 0.5;
+            transform: scale(1.05);
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+
+        .cta-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .cta-inner {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta-primary {
+            padding: 1rem 2.5rem;
+            background: white;
+            color: #FF6B6B;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-cta-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .btn-cta-secondary {
+            padding: 1rem 2.5rem;
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-cta-secondary:hover {
+            background: white;
+            color: #FF6B6B;
+            border-color: white;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .sobre-hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .sobre-hero-content p {
+                max-width: 600px;
+                margin: 0 auto 2rem;
+            }
+
+            .sobre-stats {
+                justify-content: center;
+            }
+
+            .sobre-hero-visual {
+                order: -1;
+            }
+
+            .story-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .story-image-secondary {
+                display: none;
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .mission-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+                padding-left: 50px;
+            }
+
+            .timeline-item:nth-child(even) {
+                direction: ltr;
+            }
+
+            .timeline-content::before {
+                left: -42px !important;
+                right: auto !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sobre-hero-image {
+                max-width: 350px;
+            }
+
+            .sobre-floating-badge {
+                display: none;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-image {
+                width: 180px;
+                height: 180px;
+            }
+
+            .mission-card, .vision-card {
+                padding: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-cta-primary, .btn-cta-secondary {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sobre-stats {
+                gap: 1.5rem;
+            }
+
+            .sobre-stat-number {
+                font-size: 2rem;
+            }
+
+            .story-quote {
+                padding: 1rem 1.5rem;
+            }
+
+            .timeline-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">MODELO</a>
+            <button class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Início</a></li>
+                <li><a href="catalogo.html" class="nav-link">Catálogo</a></li>
+                <li><a href="novidades.html" class="nav-link">Novidades</a></li>
+                <li><a href="categorias.html" class="nav-link">Categorias</a></li>
+                <li><a href="sobre.html" class="nav-link active">Sobre</a></li>
+                <li><a href="logar.html" class="nav-link active">logar</a></li>
+                <li><a href="carrinho.html" class="nav-link active">carrinho</a></li>
+              
+            
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="nav-icon"><i class="fas fa-search"></i></a>
+                <a href="#" class="nav-icon"><i class="fas fa-user"></i></a>
+                <a href="carrinho.html" class="nav-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SOBRE HERO -->
+    <section class="sobre-hero">
+        <div class="sobre-hero-inner">
+            <div class="sobre-hero-content">
+                <h1>Moda com <span>Propósito</span></h1>
+                <p>Desde 2018, a MODELO vem redefinindo o conceito de moda acessível no Brasil. Acreditamos que estilo não deve custar o planeta — e que cada peça conta uma história.</p>
+                <div class="sobre-stats">
+                    <div class="sobre-stat">
+                        <div class="sobre-stat-number">8+</div>
+                        <div class="sobre-stat-label">Anos no mercado</div>
+                    </div>
+                    <div class="sobre-stat">
+                        <div class="sobre-stat-number">500K+</div>
+                        <div class="sobre-stat-label">Clientes felizes</div>
+                    </div>
+                    <div class="sobre-stat">
+                        <div class="sobre-stat-number">480+</div>
+                        <div class="sobre-stat-label">Produtos exclusivos</div>
+                    </div>
+                    <div class="sobre-stat">
+                        <div class="sobre-stat-number">15+</div>
+                        <div class="sobre-stat-label">Estados atendidos</div>
+                    </div>
+                </div>
+            </div>
+            <div class="sobre-hero-visual">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=700&fit=crop" alt="Loja MODELO" class="sobre-hero-image"
+                     onerror="this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=700&fit=crop'; this.onerror=null;">
+                <div class="sobre-floating-badge badge-fundada">
+                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #FFF0F0; display: flex; align-items: center; justify-content: center; color: #FF6B6B; font-size: 1.2rem;">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.75rem; opacity: 0.6;">Fundada em</div>
+                        <div style="font-weight: 700;">2018</div>
+                    </div>
+                </div>
+                <div class="sobre-floating-badge badge-premio">
+                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #E8F8F5; display: flex; align-items: center; justify-content: center; color: #2A9D8F; font-size: 1.2rem;">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.75rem; opacity: 0.6;">Prêmio</div>
+                        <div style="font-weight: 700;">Melhor E-commerce 2025</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORY SECTION -->
+    <section class="story-section">
+        <div class="story-inner">
+            <div class="story-image-wrap">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&h=500&fit=crop" alt="Nossa História" class="story-image-main"
+                     onerror="this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=500&fit=crop'; this.onerror=null;">
+                <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=300&h=300&fit=crop" alt="Detalhe" class="story-image-secondary"
+                     onerror="this.src='https://images.unsplash.com/photo-1509631179647-0177331693ae?w=300&h=300&fit=crop'; this.onerror=null;">
+            </div>
+            <div class="story-content">
+                <h2>Nossa História</h2>
+                <p>Tudo começou em um pequeno ateliê em São Paulo, onde três amigos universitários decidiram que a moda brasileira precisava de mais autenticidade. Sem investidores, sem estoque — apenas uma ideia e muita vontade de fazer diferente.</p>
+                <p>Em 2018, lançamos nossa primeira coleção com apenas 20 peças. Vendemos tudo em 48 horas. Foi nesse momento que percebemos: as pessoas queriam mais do que roupas. Queriam uma forma de expressão.</p>
+                <div class="story-quote">
+                    <p>"A moda é a forma mais íntima de arte. É o que você escolhe viver todos os dias."</p>
+                    <cite>— Maria gabriela barbosa da silva, Co-fundadora</cite>
+                </div>
+                <p>Hoje, a MODELO é referência em moda consciente no Brasil. Mantivemos nossa essência: peças que contam histórias, feitas com respeito ao meio ambiente e às pessoas que as produzem.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUES SECTION -->
+    <section class="values-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nossos Valores</h2>
+                <p class="section-subtitle">O que nos guia todos os dias</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon value-icon-autenticidade">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <h3 class="value-title">Autenticidade</h3>
+                    <p class="value-desc">Criamos peças para quem não tem medo de ser quem é. Sem rótulos, sem julgamentos — só você e seu estilo.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon value-icon-sustentabilidade">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="value-title">Sustentabilidade</h3>
+                    <p class="value-desc">100% dos nossos tecidos são orgânicos ou reciclados. Nosso objetivo: zero desperdício até 2030.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon value-icon-inclusividade">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="value-title">Inclusividade</h3>
+                    <p class="value-desc">Moda para todos os corpos, gêneros e estilos. Nossas coleções vão do PP ao 5G, sem exceções.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon value-icon-inovacao">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="value-title">Inovação</h3>
+                    <p class="value-desc">Tecnologia e moda andam juntas aqui. Do design digital à logística inteligente, sempre um passo à frente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION & VISION -->
+    <section class="mission-section">
+        <div class="mission-inner">
+            <div class="mission-card">
+                <h3><i class="fas fa-bullseye"></i> Nossa Missão</h3>
+                <p>Democratizar a moda de qualidade no Brasil, oferecendo peças que unem design, sustentabilidade e preço justo. Queremos que cada pessoa se sinta representada e empoderada através do que veste — sem comprometer o futuro do planeta.</p>
+            </div>
+            <div class="vision-card">
+                <h3><i class="fas fa-eye"></i> Nossa Visão</h3>
+                <p>Ser a marca de moda mais amada da América Latina até 2030, reconhecida não apenas pelas peças que criamos, mas pelo impacto positivo que geramos nas comunidades onde atuamos e no meio ambiente que compartilhamos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM SECTION -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Quem Faz Acontecer</h2>
+                <p class="section-subtitle">Conheça os visionários por trás da MODELO</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop" alt="Ana Carolina"
+                             onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop'; this.onerror=null;">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="team-name">Ana Carolina Mendes</h3>
+                    <p class="team-role">CEO & Co-fundadora</p>
+                    <p class="team-bio">Visionária apaixonada por moda consciente. Formada em Design pela USP, lidera a estratégia criativa da marca.</p>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop" alt="Pedro Lima"
+                             onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop'; this.onerror=null;">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="team-name">Pedro Lima</h3>
+                    <p class="team-role">COO & Co-fundador</p>
+                    <p class="team-bio">Especialista em operações e logística. Responsável por tornar a MODELO uma máquina de entregas eficiente.</p>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop" alt="Julia Santos"
+                             onerror="this.src='https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop'; this.onerror=null;">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-dribbble"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="team-name">Julia Santos</h3>
+                    <p class="team-role">Diretora de Criação</p>
+                    <p class="team-bio">Mente criativa por trás de cada coleção. Acredita que moda deve provocar, inspirar e transformar.</p>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop" alt="Marcos Oliveira"
+                             onerror="this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop'; this.onerror=null;">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="team-name">Marcos Oliveira</h3>
+                    <p class="team-role">CTO</p>
+                    <p class="team-bio">Tecnólogo inovador que transformou a experiência digital da MODELO em referência no varejo brasileiro.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nossa Trajetória</h2>
+                <p class="section-subtitle">Os marcos que construíram a MODELO</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2018</div>
+                        <div class="timeline-title">O Início</div>
+                        <div class="timeline-desc">Lançamento da primeira coleção com 20 peças em um ateliê em São Paulo. Vendeu tudo em 48h.</div>
+                    </div>
+                    <div></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2019</div>
+                        <div class="timeline-title">Primeira Loja Física</div>
+                        <div class="timeline-desc">Abertura da flagship store na Oscar Freire. Experiência imersiva e conceitual.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2020</div>
+                        <div class="timeline-title">Expansão Digital</div>
+                        <div class="timeline-desc">Pandemia acelerou nossa transformação digital. E-commerce cresceu 400% em 6 meses.</div>
+                    </div>
+                    <div></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2022</div>
+                        <div class="timeline-title">Moda Sustentável</div>
+                        <div class="timeline-desc">100% dos tecidos passaram a ser orgânicos ou reciclados. Certificação B Corp conquistada.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-title">Expansão Nacional</div>
+                        <div class="timeline-desc">Presença em 15 estados brasileiros. Mais de 500 mil clientes atendidos com satisfação 4.9/5.</div>
+                    </div>
+                    <div></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2026</div>
+                        <div class="timeline-title">O Futuro</div>
+                        <div class="timeline-desc">Lançamento da coleção Summer Vibes e expansão para América Latina. O céu é o limite.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">O que Dizem de Nós</h2>
+                <p class="section-subtitle">Depoimentos reais de clientes e parceiros</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">A MODELO mudou minha relação com a moda. Finalmente encontrei uma marca que entende que estilo não tem tamanho nem gênero. As peças são incríveis e o atendimento é impecável.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="Cliente" class="testimonial-avatar"
+                             onerror="this.src='https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop'; this.onerror=null;">
+                        <div class="testimonial-info">
+                            <h4>Fernanda Costa</h4>
+                            <p>Cliente desde 2019</p>
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Como stylist, trabalho com diversas marcas. A MODELO se destaca pela qualidade dos materiais e pelo compromisso real com a sustentabilidade. Não é greenwashing — é ação.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Parceiro" class="testimonial-avatar"
+                             onerror="this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop'; this.onerror=null;">
+                        <div class="testimonial-info">
+                            <h4>Ricardo Almeida</h4>
+                            <p>Stylist Profissional</p>
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">A entrega mais rápida que já experimentei em e-commerce de moda. E quando precisei trocar um tamanho, resolveram em 24h. Esse é o padrão MODELO — eficiência com humanidade.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" alt="Cliente" class="testimonial-avatar"
+                             onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop'; this.onerror=null;">
+                        <div class="testimonial-info">
+                            <h4>Camila Rocha</h4>
+                            <p>Cliente desde 2021</p>
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section class="partners-section">
+        <div class="partners-inner">
+            <h3>Parceiros & Fornecedores</h3>
+            <div class="partners-logos">
+                <span class="partner-logo">ZARA</span>
+                <span class="partner-logo">H&M</span>
+                <span class="partner-logo">NIKE</span>
+                <span class="partner-logo">ADIDAS</span>
+                <span class="partner-logo">PUMA</span>
+                <span class="partner-logo">VERSACE</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+        <div class="cta-inner">
+            <h2>Faça Parte da Nossa História</h2>
+            <p>Junte-se a mais de 500 mil pessoas que escolheram vestir seus valores. Moda com propósito, estilo com consciência.</p>
+            <div class="cta-buttons">
+                <a href="catalogo.html" class="btn-cta-primary">
+                    <i class="fas fa-shopping-bag"></i> Explorar Coleção
+                </a>
+                <a href="categorias.html" class="btn-cta-secondary">
+                    <i class="fas fa-tag"></i> Ver Categorias
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">MODELO</a>
+                <p class="footer-desc">Moda que expressa quem você é. Coleções exclusivas para quem não tem medo de ser autêntico. feito por GABIZERAA</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-links-col">
+                <h4 class="footer-heading">Loja</h4>
+                <ul class="footer-links">
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="novidades.html">Novidades</a></li>
+                    <li><a href="categorias.html">Categorias</a></li>
+                    <li><a href="#">Ofertas</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-col">
+                <h4 class="footer-heading">Suporte</h4>
+                <ul class="footer-links">
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Envio</a></li>
+                    <li><a href="#">Devoluções</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-col">
+                <h4 class="footer-heading">Empresa</h4>
+                <ul class="footer-links">
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="#">Carreiras</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Sustentabilidade</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 2026 MODELO. Todos os direitos reservados.</p>
+            <p>Desenvolvido com 💜 feito por GABIZERAA</p>
+        </div>
+    </footer>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // Mobile Menu
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Header scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // Toast
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
+            
+            toast.innerHTML = `
+                <i class="fas ${icon} toast-icon"></i>
+                <span class="toast-message">${message}</span>
+                <button class="toast-close" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>
+            `;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(30px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.value-card, .team-card, .timeline-content, .testimonial-card').forEach((el, i) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = `all 0.6s ease ${i * 0.1}s`;
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

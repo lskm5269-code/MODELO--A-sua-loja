@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MODELO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== LOGIN SPECIFIC STYLES ===== */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            background: linear-gradient(135deg, #FFF5F5 0%, #F0FFFE 50%, #FFF8F0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-page::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,107,107,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .login-page::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(78,205,196,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Left Side - Visual */
+        .login-visual {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-visual-inner {
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .login-logo-large {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+
+        .login-tagline {
+            font-size: 1.3rem;
+            color: #636E72;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .login-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            text-align: left;
+        }
+
+        .login-feature {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.2rem 1.5rem;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .login-feature:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .login-feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .login-feature-icon.coral { background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%); }
+        .login-feature-icon.teal { background: linear-gradient(135deg, #4ECDC4 0%, #2A9D8F 100%); }
+        .login-feature-icon.purple { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+
+        .login-feature-text h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #2D3436;
+            margin-bottom: 0.2rem;
+        }
+
+        .login-feature-text p {
+            font-size: 0.85rem;
+            color: #636E72;
+        }
+
+        /* Right Side - Form */
+        .login-form-side {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #2D3436;
+        }
+
+        .login-header p {
+            color: #636E72;
+            font-size: 0.95rem;
+        }
+
+        /* Tabs */
+        .login-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: #F8F9FA;
+            border-radius: 15px;
+            padding: 0.4rem;
+        }
+
+        .login-tab {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #636E72;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: transparent;
+        }
+
+        .login-tab.active {
+            background: white;
+            color: #FF6B6B;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        /* Form */
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #2D3436;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+            background: #F8F9FA;
+        }
+
+        .form-input:focus {
+            border-color: #FF6B6B;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(255,107,107,0.1);
+        }
+
+        .form-input::placeholder {
+            color: #B2BEC3;
+        }
+
+        .form-icon {
+            position: absolute;
+            left: 1rem;
+            bottom: 1rem;
+            color: #B2BEC3;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .form-input:focus + .form-icon {
+            color: #FF6B6B;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            bottom: 1rem;
+            color: #B2BEC3;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .password-toggle:hover {
+            color: #FF6B6B;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: #636E72;
+        }
+
+        .remember-me input {
+            width: 18px;
+            height: 18px;
+            accent-color: #FF6B6B;
+            cursor: pointer;
+        }
+
+        .forgot-link {
+            color: #FF6B6B;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .forgot-link:hover {
+            color: #E85555;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.25);
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(255,107,107,0.35);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        /* Social Login */
+        .social-login {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .social-divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: #B2BEC3;
+            font-size: 0.85rem;
+        }
+
+        .social-divider::before,
+        .social-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .social-btn.google:hover { border-color: #DB4437; color: #DB4437; }
+        .social-btn.facebook:hover { border-color: #4267B2; color: #4267B2; }
+        .social-btn.apple:hover { border-color: #000; color: #000; }
+
+        /* Register Link */
+        .register-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #636E72;
+        }
+
+        .register-link a {
+            color: #FF6B6B;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        .register-link a:hover {
+            color: #E85555;
+        }
+
+        /* Register Form */
+        .register-form {
+            display: none;
+        }
+
+        .register-form.active {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .login-form.hidden {
+            display: none;
+        }
+
+        /* Terms */
+        .terms-text {
+            font-size: 0.8rem;
+            color: #636E72;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .terms-text a {
+            color: #FF6B6B;
+            font-weight: 600;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .toast {
+            background: white;
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            min-width: 300px;
+            animation: slideInRight 0.4s ease;
+            border-left: 4px solid #FF6B6B;
+        }
+
+        .toast-success { border-left-color: #2A9D8F; }
+        .toast-error { border-left-color: #FF6B6B; }
+
+        .toast-icon { font-size: 1.3rem; }
+        .toast-success .toast-icon { color: #2A9D8F; }
+        .toast-error .toast-icon { color: #FF6B6B; }
+
+        .toast-message { font-size: 0.9rem; font-weight: 500; }
+        .toast-close { margin-left: auto; color: #636E72; cursor: pointer; }
+        .toast-close:hover { color: #2D3436; }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .login-page {
+                flex-direction: column;
+            }
+
+            .login-visual {
+                padding: 2rem;
+            }
+
+            .login-visual-inner {
+                max-width: 100%;
+            }
+
+            .login-features {
+                display: none;
+            }
+
+            .login-form-side {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 2rem;
+                border-radius: 20px;
+            }
+
+            .login-logo-large {
+                font-size: 2.5rem;
+            }
+
+            .login-tagline {
+                font-size: 1rem;
+            }
+
+            .social-buttons {
+                gap: 0.8rem;
+            }
+
+            .social-btn {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">MODELO</a>
+            <button class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Início</a></li>
+                <li><a href="catalogo.html" class="nav-link">Catálogo</a></li>
+                <li><a href="novidades.html" class="nav-link active">Novidades</a></li>
+                <li><a href="categorias.html" class="nav-link">Categorias</a></li>
+                <li><a href="sobre.html" class="nav-link">Sobre</a></li>
+                 <li><a href="logar.html" class="nav-link active">logar</a></li>
+                 <li><a href="carrinho.html" class="nav-link active">carrinho</a></li>
+              
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="nav-icon"><i class="fas fa-search"></i></a>
+                <a href="#" class="nav-icon"><i class="fas fa-user"></i></a>
+                <a href="carrinho.html" class="nav-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="login-page">
+        <!-- LEFT SIDE - VISUAL -->
+        <div class="login-visual">
+            <div class="login-visual-inner">
+                <div class="login-logo-large">MODELO</div>
+                <p class="login-tagline">Entre na sua conta e descubra um mundo de estilo, exclusividade e moda com propósito.</p>
+                
+                <div class="login-features">
+                    <div class="login-feature">
+                        <div class="login-feature-icon coral">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="login-feature-text">
+                            <h4>Compras Exclusivas</h4>
+                            <p>Acesso antecipado a lançamentos e edições limitadas.</p>
+                        </div>
+                    </div>
+                    <div class="login-feature">
+                        <div class="login-feature-icon teal">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="login-feature-text">
+                            <h4>Lista de Desejos</h4>
+                            <p>Salve seus produtos favoritos e receba alertas de ofertas.</p>
+                        </div>
+                    </div>
+                    <div class="login-feature">
+                        <div class="login-feature-icon purple">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="login-feature-text">
+                            <h4>Rastreamento VIP</h4>
+                            <p>Acompanhe seus pedidos em tempo real com prioridade.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE - FORM -->
+        <div class="login-form-side">
+            <div class="login-card">
+                <!-- Tabs -->
+                <div class="login-tabs">
+                    <button class="login-tab active" onclick="switchTab('login')">Entrar</button>
+                    <button class="login-tab" onclick="switchTab('register')">Criar Conta</button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <form class="login-form" id="loginForm" onsubmit="event.preventDefault(); doLogin();">
+                    <div class="login-header">
+                        <h2>Bem-vindo de volta!</h2>
+                        <p>Entre com seus dados para continuar</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginEmail">E-mail</label>
+                        <input type="email" id="loginEmail" class="form-input" placeholder="seu@email.com" required>
+                        <i class="fas fa-envelope form-icon"></i>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Senha</label>
+                        <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required>
+                        <i class="fas fa-lock form-icon"></i>
+                        <i class="fas fa-eye password-toggle" onclick="togglePassword('loginPassword', this)"></i>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" checked>
+                            <span>Lembrar de mim</span>
+                        </label>
+                        <a href="#" class="forgot-link" onclick="showToast('Em breve: Recuperação de senha!', 'info')">Esqueceu a senha?</a>
+                    </div>
+
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Entrar
+                    </button>
+
+                    <div class="social-login">
+                        <div class="social-divider">ou continue com</div>
+                        <div class="social-buttons">
+                            <button type="button" class="social-btn google" onclick="socialLogin('Google')">
+                                <i class="fab fa-google"></i>
+                            </button>
+                            <button type="button" class="social-btn facebook" onclick="socialLogin('Facebook')">
+                                <i class="fab fa-facebook-f"></i>
+                            </button>
+                            <button type="button" class="social-btn apple" onclick="socialLogin('Apple')">
+                                <i class="fab fa-apple"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="register-link">
+                        Ainda não tem conta? <a href="#" onclick="switchTab('register')">Criar agora</a>
+                    </p>
+                </form>
+
+                <!-- REGISTER FORM -->
+                <form class="register-form" id="registerForm" onsubmit="event.preventDefault(); doRegister();">
+                    <div class="login-header">
+                        <h2>Crie sua conta</h2>
+                        <p>Junte-se à comunidade MODELO</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerName">Nome Completo</label>
+                        <input type="text" id="registerName" class="form-input" placeholder="Seu nome" required>
+                        <i class="fas fa-user form-icon"></i>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerEmail">E-mail</label>
+                        <input type="email" id="registerEmail" class="form-input" placeholder="seu@email.com" required>
+                        <i class="fas fa-envelope form-icon"></i>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPassword">Senha</label>
+                        <input type="password" id="registerPassword" class="form-input" placeholder="Mínimo 8 caracteres" required minlength="8">
+                        <i class="fas fa-lock form-icon"></i>
+                        <i class="fas fa-eye password-toggle" onclick="togglePassword('registerPassword', this)"></i>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerConfirm">Confirmar Senha</label>
+                        <input type="password" id="registerConfirm" class="form-input" placeholder="Repita a senha" required>
+                        <i class="fas fa-lock form-icon"></i>
+                    </div>
+
+                    <p class="terms-text">
+                        Ao criar sua conta, você concorda com nossos <a href="#">Termos de Uso</a> e <a href="#">Política de Privacidade</a>.
+                    </p>
+
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-user-plus"></i> Criar Conta
+                    </button>
+
+                    <p class="register-link">
+                        Já tem conta? <a href="#" onclick="switchTab('login')">Entrar</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // Tab Switch
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.login-tab');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+
+            tabs.forEach(t => t.classList.remove('active'));
+
+            if (tab === 'login') {
+                tabs[0].classList.add('active');
+                loginForm.classList.remove('hidden');
+                registerForm.classList.remove('active');
+            } else {
+                tabs[1].classList.add('active');
+                loginForm.classList.add('hidden');
+                registerForm.classList.add('active');
+            }
+        }
+
+        // Toggle Password
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Login
+        function doLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            // Simulação de validação
+            if (email && password) {
+                showToast('Login realizado com sucesso!', 'success');
+                
+                // Salvar dados no localStorage (simulação)
+                localStorage.setItem('userLogged', 'true');
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userName', 'Usuário MODELO');
+
+                // Redirecionar para perfil após 1.5s
+                setTimeout(() => {
+                    window.location.href = 'perfil.html';
+                }, 1500);
+            } else {
+                showToast('Preencha todos os campos!', 'error');
+            }
+        }
+
+        // Register
+        function doRegister() {
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirm = document.getElementById('registerConfirm').value;
+
+            if (password !== confirm) {
+                showToast('As senhas não coincidem!', 'error');
+                return;
+            }
+
+            if (password.length < 8) {
+                showToast('A senha deve ter no mínimo 8 caracteres!', 'error');
+                return;
+            }
+
+            // Simulação de cadastro
+            showToast('Conta criada com sucesso!', 'success');
+            
+            localStorage.setItem('userLogged', 'true');
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('userName', name);
+
+            setTimeout(() => {
+                window.location.href = 'perfil.html';
+            }, 1500);
+        }
+
+        // Social Login
+        function socialLogin(provider) {
+            showToast(`Conectando com ${provider}...`, 'info');
+            
+            setTimeout(() => {
+                localStorage.setItem('userLogged', 'true');
+                localStorage.setItem('userEmail', `usuario@${provider.toLowerCase()}.com`);
+                localStorage.setItem('userName', `Usuário ${provider}`);
+                
+                showToast(`Login com ${provider} realizado!`, 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'perfil.html';
+                }, 1000);
+            }, 1500);
+        }
+
+        // Toast
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
+            
+            toast.innerHTML = `
+                <i class="fas ${icon} toast-icon"></i>
+                <span class="toast-message">${message}</span>
+                <button class="toast-close" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>
+            `;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(30px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Check if already logged
+        if (localStorage.getItem('userLogged') === 'true') {
+            window.location.href = 'perfil.html';
+        }
+    </script>
+</body>
+</html>

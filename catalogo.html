@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - MODELO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== CATALOGO SPECIFIC STYLES ===== */
+        .catalog-hero {
+            margin-top: 70px;
+            padding: 4rem 0 3rem;
+            background: linear-gradient(135deg, #FFF5F5 0%, #F0FFFE 50%, #FFF8F0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .catalog-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,107,107,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .catalog-hero-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .catalog-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .catalog-hero p {
+            color: #636E72;
+            font-size: 1.1rem;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            max-width: 600px;
+            margin: 2rem auto 0;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem 1rem 3.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .search-input:focus {
+            border-color: #FF6B6B;
+            box-shadow: 0 0 0 4px rgba(255,107,107,0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #636E72;
+            font-size: 1.1rem;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            background: white;
+            border-bottom: 1px solid #eee;
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 70px;
+            z-index: 500;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .filter-bar-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #2D3436;
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            background: #F8F9FA;
+            border: 1.5px solid transparent;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #636E72;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .filter-pill:hover {
+            border-color: #FF6B6B;
+            color: #FF6B6B;
+        }
+
+        .filter-pill.active {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.25);
+        }
+
+        .sort-select {
+            padding: 0.6rem 2.5rem 0.6rem 1rem;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 50px;
+            background: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            color: #2D3436;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23636E72' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+        }
+
+        .sort-select:focus {
+            border-color: #FF6B6B;
+        }
+
+        .results-info {
+            font-size: 0.9rem;
+            color: #636E72;
+        }
+
+        .results-info strong {
+            color: #2D3436;
+        }
+
+        /* Product Grid */
+        .catalog-products {
+            padding: 3rem 0 5rem;
+            background: #F8F9FA;
+        }
+
+        .catalog-products-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Product Card Enhanced */
+        .product-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+
+        .product-image-wrap {
+            position: relative;
+            height: 340px;
+            overflow: hidden;
+            background: #F8F9FA;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.08);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 2;
+        }
+
+        .badge-novo {
+            background: #FF6B6B;
+            color: white;
+        }
+
+        .badge-off {
+            background: #4ECDC4;
+            color: white;
+        }
+
+        .badge-esgotado {
+            background: #636E72;
+            color: white;
+        }
+
+        .product-actions {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            opacity: 0;
+            transform: translateX(15px);
+            transition: all 0.3s;
+            z-index: 2;
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            color: #2D3436;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #FF6B6B;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .action-btn.liked {
+            background: #FF6B6B;
+            color: white;
+            animation: heartBeat 0.6s ease;
+        }
+
+        .product-colors {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            display: flex;
+            gap: 0.4rem;
+            z-index: 2;
+        }
+
+        .color-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .color-dot:hover {
+            transform: scale(1.2);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            color: #2A9D8F;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.4rem;
+        }
+
+        .product-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2D3436;
+            line-height: 1.4;
+        }
+
+        .product-name a {
+            color: inherit;
+            transition: color 0.3s;
+        }
+
+        .product-name a:hover {
+            color: #FF6B6B;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-bottom: 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        .stars {
+            color: #FFC107;
+        }
+
+        .rating-count {
+            color: #636E72;
+            margin-left: 0.3rem;
+        }
+
+        .product-price-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .price-current {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #FF6B6B;
+        }
+
+        .price-old {
+            font-size: 0.95rem;
+            color: #B2BEC3;
+            text-decoration: line-through;
+        }
+
+        .price-installment {
+            font-size: 0.8rem;
+            color: #636E72;
+            margin-top: -0.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            padding: 0.9rem;
+            background: #2D3436;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-add-cart:hover {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(255,107,107,0.25);
+        }
+
+        .btn-add-cart.added {
+            background: #2A9D8F;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .page-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 1.5px solid #e0e0e0;
+            color: #636E72;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .page-btn:hover {
+            border-color: #FF6B6B;
+            color: #FF6B6B;
+        }
+
+        .page-btn.active {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.25);
+        }
+
+        .page-btn.prev,
+        .page-btn.next {
+            width: auto;
+            padding: 0 1.2rem;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .toast {
+            background: white;
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            min-width: 300px;
+            animation: slideInRight 0.4s ease;
+            border-left: 4px solid #FF6B6B;
+        }
+
+        .toast-success {
+            border-left-color: #2A9D8F;
+        }
+
+        .toast-icon {
+            font-size: 1.3rem;
+        }
+
+        .toast-success .toast-icon {
+            color: #2A9D8F;
+        }
+
+        .toast-error .toast-icon {
+            color: #FF6B6B;
+        }
+
+        .toast-message {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .toast-close {
+            margin-left: auto;
+            color: #636E72;
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 0.2rem;
+        }
+
+        .toast-close:hover {
+            color: #2D3436;
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.2); }
+        }
+
+        /* Quick View Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .quick-view-modal {
+            background: white;
+            border-radius: 25px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .quick-view-modal {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #F8F9FA;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2D3436;
+            font-size: 1.1rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: #FF6B6B;
+            color: white;
+        }
+
+        .modal-image {
+            background: #F8F9FA;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-image img {
+            max-height: 400px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .modal-info {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-category {
+            color: #2A9D8F;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .modal-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #FF6B6B;
+            margin-bottom: 0.3rem;
+        }
+
+        .modal-price-old {
+            font-size: 1.1rem;
+            color: #B2BEC3;
+            text-decoration: line-through;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-desc {
+            color: #636E72;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-options {
+            margin-bottom: 1.5rem;
+        }
+
+        .option-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+            display: block;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .size-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            border: 1.5px solid #e0e0e0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .size-btn:hover {
+            border-color: #FF6B6B;
+            color: #FF6B6B;
+        }
+
+        .size-btn.active {
+            background: #FF6B6B;
+            border-color: #FF6B6B;
+            color: white;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: auto;
+        }
+
+        .modal-actions .btn-add-cart {
+            flex: 1;
+        }
+
+        .modal-actions .btn-wishlist {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            border: 1.5px solid #e0e0e0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2D3436;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-actions .btn-wishlist:hover {
+            border-color: #FF6B6B;
+            color: #FF6B6B;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .filter-bar-inner {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                justify-content: center;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .product-image-wrap {
+                height: 220px;
+            }
+
+            .quick-view-modal {
+                grid-template-columns: 1fr;
+                max-height: 95vh;
+            }
+
+            .modal-image {
+                padding: 1rem;
+            }
+
+            .modal-info {
+                padding: 1.5rem;
+            }
+
+            .toast-container {
+                left: 1rem;
+                right: 1rem;
+                bottom: 1rem;
+            }
+
+            .toast {
+                min-width: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-pills {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 0.5rem;
+            }
+
+            .filter-pill {
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">MODELO</a>
+            <button class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Início</a></li>
+                <li><a href="catalogo.html" class="nav-link active">Catálogo</a></li>
+                <li><a href="novidades.html" class="nav-link">Novidades</a></li>
+                <li><a href="categorias.html" class="nav-link">Categorias</a></li>
+                <li><a href="sobre.html" class="nav-link">Sobre</a></li>
+              <li><a href="logar.html" class="nav-link active">logar</a></li>
+              <li><a href="carrinho.html" class="nav-link active">carrinho</a></li>
+              
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="nav-icon" onclick="focusSearch()"><i class="fas fa-search"></i></a>
+                <a href="#" class="nav-icon"><i class="fas fa-user"></i></a>
+                <a href="carrinho.html" class="nav-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CATALOG HERO -->
+    <section class="catalog-hero">
+        <div class="catalog-hero-inner">
+            <h1>Nosso <span class="gradient-text">Catálogo</span></h1>
+            <p>Explore nossa coleção completa de peças selecionadas</p>
+            
+            <div class="search-bar">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Buscar por nome, categoria, cor..." id="searchInput">
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+        <div class="filter-bar-inner">
+            <div class="filter-group">
+                <span class="filter-label">Filtrar:</span>
+                <div class="filter-pills">
+                    <button class="filter-pill active" data-filter="todos">Todos</button>
+                    <button class="filter-pill" data-filter="masculino">Masculino</button>
+                    <button class="filter-pill" data-filter="feminino">Feminino</button>
+                    <button class="filter-pill" data-filter="acessorios">Acessórios</button>
+                    <button class="filter-pill" data-filter="calcados">Calçados</button>
+                    <button class="filter-pill" data-filter="promocao">Promoção</button>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <span class="results-info">Mostrando <strong>12</strong> de <strong>48</strong> produtos</span>
+                <select class="sort-select" id="sortSelect">
+                    <option value="relevancia">Ordenar por: Relevância</option>
+                    <option value="preco-baixo">Preço: Menor para Maior</option>
+                    <option value="preco-alto">Preço: Maior para Menor</option>
+                    <option value="novos">Mais Recentes</option>
+                    <option value="avaliados">Mais Avaliados</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCTS GRID -->
+    <section class="catalog-products">
+        <div class="catalog-products-inner">
+            <div class="products-grid" id="productsGrid">
+                
+                <!-- Product 1 -->
+                <div class="product-card" data-category="masculino" data-price="299.90">
+                    <div class="product-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=500&fit=crop" alt="Jaqueta Oversized" class="product-image">
+                        <span class="product-badge badge-novo">Novo</span>
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="toggleLike(this)"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" onclick="openQuickView(1)"><i class="fas fa-eye"></i></button>
+                        </div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background: #2D3436;" title="Preto"></span>
+                            <span class="color-dot" style="background: #8B4513;" title="Marrom"></span>
+                            <span class="color-dot" style="background: #556B2F;" title="Verde"></span>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Masculino</div>
+                        <h3 class="product-name"><a href="produto.html">Jaqueta Oversized Premium</a></h3>
+                        <div class="product-rating">
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                            <span class="rating-count">(128)</span>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="price-current">R$ 299,90</span>
+                            <span class="price-old">R$ 399,90</span>
+                        </div>
+                        <p class="price-installment">ou 6x de R$ 49,98 sem juros</p>
+                        <button class="btn-add-cart" onclick="addToCart(this, 'Jaqueta Oversized Premium')">
+                            <i class="fas fa-shopping-bag"></i> Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card" data-category="feminino" data-price="189.90">
+                    <div class="product-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=500&fit=crop" alt="Vestido Elegante" class="product-image">
+                        <span class="product-badge badge-off">-30%</span>
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="toggleLike(this)"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" onclick="openQuickView(2)"><i class="fas fa-eye"></i></button>
+                        </div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background: #FF6B6B;" title="Vermelho"></span>
+                            <span class="color-dot" style="background: #000080;" title="Azul Marinho"></span>
+                            <span class="color-dot" style="background: #000;" title="Preto"></span>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Feminino</div>
+                        <h3 class="product-name"><a href="produto.html">Vestido Elegante Flow</a></h3>
+                        <div class="product-rating">
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                            <span class="rating-count">(256)</span>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="price-current">R$ 189,90</span>
+                            <span class="price-old">R$ 269,90</span>
+                        </div>
+                        <p class="price-installment">ou 6x de R$ 31,65 sem juros</p>
+                        <button class="btn-add-cart" onclick="addToCart(this, 'Vestido Elegante Flow')">
+                            <i class="fas fa-shopping-bag"></i> Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card" data-category="calcados" data-price="459.90">
+                    <div class="product-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=500&fit=crop" alt="Tênis Sport" class="product-image">
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="toggleLike(this)"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" onclick="openQuickView(3)"><i class="fas fa-eye"></i></button>
+                        </div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background: #FF0000;" title="Vermelho"></span>
+                            <span class="color-dot" style="background: #000;" title="Preto"></span>
+                            <span class="color-dot" style="background: #FFF; border: 1px solid #ddd;" title="Branco"></span>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Calçados</div>
+                        <h3 class="product-name"><a href="produto.html">Tênis Sport Dynamic</a></h3>
+                        <div class="product-rating">
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                            <span class="rating-count">(342)</span>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="price-current">R$ 459,90</span>
+                        </div>
+                        <p class="price-installment">ou 6x de R$ 76,65 sem juros</p>
+                        <button class="btn-add-cart" onclick="addToCart(this, 'Tênis Sport Dynamic')">
+                            <i class="fas fa-shopping-bag"></i> Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card" data-category="acessorios" data-price="129.90">
+                    <div class="product-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=500&fit=crop" alt="Relógio Minimalista" class="product-image">
+                        <span class="product-badge badge-novo">Novo</span>
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="toggleLike(this)"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" onclick="openQuickView(4)"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Acessórios</div>
+                        <h3 class="product-name"><a href="produto.html">Relógio Minimalista Gold</a></h3>
+                        <div class="product-rating">
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                            <span class="rating-count">(89)</span>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="price-current">R$ 129,90</span>
+                            <span class="price-old">R$ 179,90</span>
+                        </div>
+                        <p class="price-installment">ou 6x de R$ 21,65 sem juros</p>
+                        <button class="btn-add-cart" onclick="addToCart(this, 'Relógio Minimalista Gold')">
+                            <i class="fas fa-shopping-bag"></i> Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card" data-category="masculino" data-price="159.90">
+                    <div class="product-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1621072156002-e2fccdc0b176?w=400&h=500&fit=crop" alt="Camiseta Premium" class="product-image">
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="toggleLike(this)"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" onclick="openQuickView(5)"><i class="fas fa-eye"></i></button>
+                        </div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background: #FFF; border: 1px solid #ddd;" title="Branco"></span>
+                            <span class="color-dot" style="background: #2D3436;" title="Preto"></span>
+                            <span class="color-dot" style="background: #808080;" title="Cinza"></span>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Masculino</div>
+                        <h3 class="product-name"><a href="produto.html">Camiseta Premium Basic</a></h3>
+                        <div class="product-rating">
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                            <span class="rating-count">(512)</span>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="price-current">R$ 159,90</span>
+                        </div>
+                        <p class="price-installment">ou 6x de R$ 26,65 sem juros</p>
+                        <button class="btn-add-cart" onclick="addToCart(this, 'Camiseta Premium Basic')">
+                            <i class="fas fa-shopping-bag"></i> Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card" data-category="feminino" data-price="249.90">
+                    <div class="product-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400&h=500&fit=crop" alt="Blazer Feminino" class="product-image">
+                        <span class="product-badge badge-off">-20%</span>
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="toggleLike(this)"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" onclick="openQuickView(6)"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Feminino</div>
+                        <h3 class="product-name"><a href="produto.html">Blazer Estruturado Rose</a></h3>
+                        <div class="product-rating">
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span>
+                            <span class="rating-count">(76)</span>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="price-current">R$ 249,90</span>
+                            <span class="price-old">R$ 312,90</span>
+                        </div>
+                        <p class="price-installment">ou 6x de R$ 41,65 sem juros</p>
+                        <button class="btn-add-cart" onclick="addToCart(this, 'Blazer Estruturado Rose')">
+                            <i class="fas fa-shopping-bag"></i> Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card" data-category="calcados" data-price="329.90">
+                    <div class="product-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&h=500&fit=crop" alt="Bota Casual" class="product-image">
+                        <span class="product-badge badge-novo">Novo</span>
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="toggleLike(this)"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" onclick="openQuickView(7)"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Calçados</div>
+                        <h3 class="product-name"><a href="produto.html">Bota Casual Chelsea</a></h3>
+                        <div class="product-rating">
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                            <span class="rating-count">(198)</span>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="price-current">R$ 329,90</span>
+                        </div>
+                        <p class="price-installment">ou 6x de R$ 54,98 sem juros</p>
+                        <button class="btn-add-cart" onclick="addToCart(this, 'Bota Casual Chelsea')">
+                            <i class="fas fa-shopping-bag"></i> Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card" data-category="acessorios" data-price="89.90">
+                    <div class="product-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?w=400&h=500&fit=crop" alt="Bolsa Crossbody" class="product-image">
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="toggleLike(this)"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" onclick="openQuickView(8)"><i class="fas fa-eye"></i></button>
+                        </div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background: #8B4513;" title="Marrom"></span>
+                            <span class="color-dot" style="background: #000;" title="Preto"></span>
+                            <span class="color-dot" style="background: #C4A77D;" title="Bege"></span>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Acessórios</div>
+                        <h3 class="product-name"><a href="produto.html">Bolsa Crossbody Classic</a></h3>
+                        <div class="product-rating">
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                            <span class="rating-count">(423)</span>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="price-current">R$ 89,90</span>
+                            <span class="price-old">R$ 119,90</span>
+                        </div>
+                        <p class="price-installment">ou 6x de R$ 14,98 sem juros</p>
+                        <button class="btn-add-cart" onclick="addToCart(this, 'Bolsa Crossbody Classic')">
+                            <i class="fas fa-shopping-bag"></i> Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 9 -->
+                <div class="product-card" data-category="masculino" data-price="199.90">
+                    <div class="product-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=400&h=500&fit=crop" alt="Calça Jeans" class="product-image">
+                        <span class="product-badge badge-off">-15%</span>
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="toggleLike(this)"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" onclick="openQuickView(9)"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Masculino</div>
+                        <h3 class="product-name"><a href="produto.html">Calça Jeans Slim Fit</a></h3>
+                        <div class="product-rating">
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                            <span class="rating-count">(267)</span>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="price-current">R$ 199,90</span>
+                            <span class="price-old">R$ 234,90</span>
+                        </div>
+                        <p class="price-installment">ou 6x de R$ 33,32 sem juros</p>
+                        <button class="btn-add-cart" onclick="addToCart(this, 'Calça Jeans Slim Fit')">
+                            <i class="fas fa-shopping-bag"></i> Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 10 -->
+                <div class="product-card" data-category="feminino" data-price="179.90">
+                    <div class="product-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400&h=500&fit=crop" alt="Saia Midi" class="product-image">
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="toggleLike(this)"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" onclick="openQuickView(10)"><i class="fas fa-eye"></i></button>
+                        </div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background: #FF6B6B;" title="Coral"></span>
+                            <span class="color-dot" style="background: #2A9D8F;" title="Teal"></span>
+                            <span class="color-dot" style="background: #000;" title="Preto"></span>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Feminino</div>
+                        <h3 class="product-name"><a href="produto.html">Saia Midi Plissada</a></h3>
+                        <div class="product-rating">
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                            <span class="rating-count">(156)</span>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="price-current">R$ 179,90</span>
+                        </div>
+                        <p class="price-installment">ou 6x de R$ 29,98 sem juros</p>
+                        <button class="btn-add-cart" onclick="addToCart(this, 'Saia Midi Plissada')">
+                            <i class="fas fa-shopping-bag"></i> Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 11 -->
+                <div class="product-card" data-category="acessorios" data-price="69.90">
+                    <div class="product-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=500&fit=crop" alt="Óculos de Sol" class="product-image">
+                        <span class="product-badge badge-novo">Novo</span>
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="toggleLike(this)"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" onclick="openQuickView(11)"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Acessórios</div>
+                        <h3 class="product-name"><a href="produto.html">Óculos de Sol Retro</a></h3>
+                        <div class="product-rating">
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span>
+                            <span class="rating-count">(94)</span>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="price-current">R$ 69,90</span>
+                        </div>
+                        <p class="price-installment">ou 6x de R$ 11,65 sem juros</p>
+                        <button class="btn-add-cart" onclick="addToCart(this, 'Óculos de Sol Retro')">
+                            <i class="fas fa-shopping-bag"></i> Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 12 -->
+                <div class="product-card" data-category="calcados" data-price="279.90">
+                    <div class="product-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=500&fit=crop" alt="Sandália" class="product-image">
+                        <span class="product-badge badge-off">-25%</span>
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="toggleLike(this)"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" onclick="openQuickView(12)"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Calçados</div>
+                        <h3 class="product-name"><a href="produto.html">Sandália Plataforma Summer</a></h3>
+                        <div class="product-rating">
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                            <span class="rating-count">(187)</span>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="price-current">R$ 279,90</span>
+                            <span class="price-old">R$ 372,90</span>
+                        </div>
+                        <p class="price-installment">ou 6x de R$ 46,65 sem juros</p>
+                        <button class="btn-add-cart" onclick="addToCart(this, 'Sandália Plataforma Summer')">
+                            <i class="fas fa-shopping-bag"></i> Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK VIEW MODAL -->
+    <div class="modal-overlay" id="quickViewModal">
+        <div class="quick-view-modal">
+            <button class="modal-close" onclick="closeQuickView()"><i class="fas fa-times"></i></button>
+            <div class="modal-image">
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&h=600&fit=crop" alt="Produto" id="modalImg">
+            </div>
+            <div class="modal-info">
+                <span class="modal-category" id="modalCategory">Masculino</span>
+                <h2 class="modal-title" id="modalTitle">Jaqueta Oversized Premium</h2>
+                <div class="modal-rating">
+                    <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                    <span class="rating-count">(128 avaliações)</span>
+                </div>
+                <div class="modal-price" id="modalPrice">R$ 299,90</div>
+                <div class="modal-price-old" id="modalPriceOld">R$ 399,90</div>
+                <p class="modal-desc" id="modalDesc">
+                    Jaqueta oversized confeccionada em material premium com acabamento impecável. 
+                    Design moderno e versátil, perfeita para compor looks urbanos com personalidade. 
+                    Disponível em várias cores e tamanhos.
+                </p>
+                <div class="modal-options">
+                    <span class="option-title">Tamanho:</span>
+                    <div class="size-options">
+                        <button class="size-btn">PP</button>
+                        <button class="size-btn">P</button>
+                        <button class="size-btn active">M</button>
+                        <button class="size-btn">G</button>
+                        <button class="size-btn">GG</button>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-add-cart" onclick="addToCartFromModal()">
+                        <i class="fas fa-shopping-bag"></i> Adicionar ao Carrinho
+                    </button>
+                    <button class="btn-wishlist" onclick="toggleModalWishlist(this)">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">MODELO</a>
+                <p class="footer-desc">Moda que expressa quem você é. Coleções exclusivas para quem não tem medo de ser autêntico.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-links-col">
+                <h4 class="footer-heading">Loja</h4>
+                <ul class="footer-links">
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="novidades.html">Novidades</a></li>
+                    <li><a href="categorias.html">Categorias</a></li>
+                    <li><a href="#">Ofertas</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-col">
+                <h4 class="footer-heading">Suporte</h4>
+                <ul class="footer-links">
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Envio</a></li>
+                    <li><a href="#">Devoluções</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-col">
+                <h4 class="footer-heading">Empresa</h4>
+                <ul class="footer-links">
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="#">Carreiras</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Sustentabilidade</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 2026 MODELO. Todos os direitos reservados.</p>
+            <p>Desenvolvido com 💜 feito por GABIZERAA</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Focus search from nav
+        function focusSearch() {
+            document.getElementById('searchInput').focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Filter Pills
+        const filterPills = document.querySelectorAll('.filter-pill');
+        filterPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                filterPills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                
+                const filter = pill.dataset.filter;
+                const cards = document.querySelectorAll('.product-card');
+                
+                cards.forEach(card => {
+                    if (filter === 'todos' || filter === 'promocao') {
+                        card.style.display = '';
+                        if (filter === 'promocao' && !card.querySelector('.price-old')) {
+                            card.style.display = 'none';
+                        }
+                    } else if (card.dataset.category === filter) {
+                        card.style.display = '';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // Update count
+                const visible = document.querySelectorAll('.product-card[style=""]').length;
+                document.querySelector('.results-info strong').textContent = visible;
+            });
+        });
+
+        // Search
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.product-card');
+            
+            cards.forEach(card => {
+                const name = card.querySelector('.product-name').textContent.toLowerCase();
+                const category = card.querySelector('.product-category').textContent.toLowerCase();
+                
+                if (name.includes(term) || category.includes(term)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Sort
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+            const grid = document.getElementById('productsGrid');
+            const cards = Array.from(grid.querySelectorAll('.product-card'));
+            
+            cards.sort((a, b) => {
+                const priceA = parseFloat(a.dataset.price);
+                const priceB = parseFloat(b.dataset.price);
+                
+                switch(e.target.value) {
+                    case 'preco-baixo': return priceA - priceB;
+                    case 'preco-alto': return priceB - priceA;
+                    default: return 0;
+                }
+            });
+            
+            cards.forEach(card => grid.appendChild(card));
+        });
+
+        // Like / Wishlist
+        function toggleLike(btn) {
+            btn.classList.toggle('liked');
+            const icon = btn.querySelector('i');
+            if (btn.classList.contains('liked')) {
+                showToast('Adicionado aos favoritos!', 'success');
+            } else {
+                showToast('Removido dos favoritos', 'info');
+            }
+        }
+
+        // Add to Cart
+        function addToCart(btn, productName) {
+            btn.classList.add('added');
+            btn.innerHTML = '<i class="fas fa-check"></i> Adicionado!';
+            
+            // Update cart badge
+            const badge = document.querySelector('.cart-badge');
+            badge.textContent = parseInt(badge.textContent) + 1;
+            badge.style.animation = 'none';
+            setTimeout(() => badge.style.animation = '', 10);
+            
+            showToast(`${productName} adicionado ao carrinho!`, 'success');
+            
+            setTimeout(() => {
+                btn.classList.remove('added');
+                btn.innerHTML = '<i class="fas fa-shopping-bag"></i> Adicionar ao Carrinho';
+            }, 2000);
+        }
+
+        // Toast Notifications
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            
+            const icon = type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
+            
+            toast.innerHTML = `
+                <i class="fas ${icon} toast-icon"></i>
+                <span class="toast-message">${message}</span>
+                <button class="toast-close" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(30px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Quick View Modal
+        const productData = {
+            1: { name: 'Jaqueta Oversized Premium', category: 'Masculino', price: 'R$ 299,90', oldPrice: 'R$ 399,90', img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&h=600&fit=crop' },
+            2: { name: 'Vestido Elegante Flow', category: 'Feminino', price: 'R$ 189,90', oldPrice: 'R$ 269,90', img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&h=600&fit=crop' },
+            3: { name: 'Tênis Sport Dynamic', category: 'Calçados', price: 'R$ 459,90', oldPrice: '', img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=600&fit=crop' },
+            4: { name: 'Relógio Minimalista Gold', category: 'Acessórios', price: 'R$ 129,90', oldPrice: 'R$ 179,90', img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=600&fit=crop' }
+        };
+
+        function openQuickView(id) {
+            const data = productData[id] || productData[1];
+            document.getElementById('modalImg').src = data.img;
+            document.getElementById('modalTitle').textContent = data.name;
+            document.getElementById('modalCategory').textContent = data.category;
+            document.getElementById('modalPrice').textContent = data.price;
+            document.getElementById('modalPriceOld').textContent = data.oldPrice;
+            document.getElementById('modalPriceOld').style.display = data.oldPrice ? '' : 'none';
+            
+            document.getElementById('quickViewModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuickView() {
+            document.getElementById('quickViewModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function addToCartFromModal() {
+            const title = document.getElementById('modalTitle').textContent;
+            showToast(`${title} adicionado ao carrinho!`, 'success');
+            closeQuickView();
+            
+            const badge = document.querySelector('.cart-badge');
+            badge.textContent = parseInt(badge.textContent) + 1;
+        }
+
+        function toggleModalWishlist(btn) {
+            btn.style.color = btn.style.color === 'rgb(255, 107, 107)' ? '' : '#FF6B6B';
+            showToast('Adicionado aos favoritos!', 'success');
+        }
+
+        // Close modal on overlay click
+        document.getElementById('quickViewModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeQuickView();
+        });
+
+        // Size selection in modal
+        document.querySelectorAll('.size-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // Pagination
+        document.querySelectorAll('.page-btn').forEach(btn => {
+            if (!btn.classList.contains('prev') && !btn.classList.contains('next')) {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+            }
+        });
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.product-card').forEach((card, i) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `all 0.6s ease ${i * 0.05}s`;
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

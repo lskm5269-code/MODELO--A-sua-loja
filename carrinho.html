@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - MODELO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== CARRINHO STYLES ===== */
+        .carrinho-page {
+            background: #FAFAFA;
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+
+        .carrinho-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header da página */
+        .carrinho-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .carrinho-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #2D3436;
+            margin-bottom: 0.5rem;
+        }
+
+        .carrinho-header p {
+            color: #636E72;
+            font-size: 0.95rem;
+        }
+
+        /* Abas */
+        .carrinho-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .carrinho-tab {
+            flex: 1;
+            padding: 0.9rem 1rem;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #636E72;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: transparent;
+        }
+
+        .carrinho-tab:hover {
+            color: #2D3436;
+            background: #F8F9FA;
+        }
+
+        .carrinho-tab.active {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.2);
+        }
+
+        .carrinho-tab .badge {
+            background: rgba(255,255,255,0.3);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .carrinho-tab:not(.active) .badge {
+            background: #F0F0F0;
+            color: #636E72;
+        }
+
+        /* Seções */
+        .carrinho-section {
+            display: none;
+        }
+
+        .carrinho-section.active {
+            display: block;
+            animation: fadeUp 0.4s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards de Pedido */
+        .pedido-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .pedido-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-color: #F0F0F0;
+        }
+
+        .pedido-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #F5F5F5;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .pedido-numero {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #2D3436;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pedido-numero i {
+            color: #FF6B6B;
+        }
+
+        .pedido-data {
+            font-size: 0.8rem;
+            color: #B2BEC3;
+            margin-top: 0.2rem;
+        }
+
+        .pedido-status {
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-andamento {
+            background: #FFF8E1;
+            color: #F9A825;
+        }
+
+        .status-caminho {
+            background: #E3F2FD;
+            color: #1976D2;
+        }
+
+        .status-entregue {
+            background: #E8F8F5;
+            color: #2A9D8F;
+        }
+
+        /* Produto no pedido */
+        .pedido-produto {
+            display: flex;
+            gap: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .pedido-produto-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 14px;
+            object-fit: cover;
+            background: #F8F9FA;
+            flex-shrink: 0;
+        }
+
+        .pedido-produto-info {
+            flex: 1;
+        }
+
+        .pedido-produto-nome {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #2D3436;
+            margin-bottom: 0.3rem;
+        }
+
+        .pedido-produto-detalhes {
+            font-size: 0.85rem;
+            color: #636E72;
+            line-height: 1.5;
+        }
+
+        .pedido-produto-detalhes span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-right: 1rem;
+        }
+
+        .pedido-produto-detalhes i {
+            color: #FF6B6B;
+            font-size: 0.75rem;
+        }
+
+        /* Footer do card */
+        .pedido-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #F5F5F5;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .pedido-total {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #2D3436;
+        }
+
+        .pedido-total small {
+            font-size: 0.8rem;
+            color: #636E72;
+            font-weight: 400;
+        }
+
+        .pedido-acoes {
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .btn-pedido {
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-pedido-primary {
+            background: #2D3436;
+            color: white;
+        }
+
+        .btn-pedido-primary:hover {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+        }
+
+        .btn-pedido-secondary {
+            background: #F8F9FA;
+            color: #2D3436;
+            border: 1px solid #E0E0E0;
+        }
+
+        .btn-pedido-secondary:hover {
+            background: #E0E0E0;
+        }
+
+        /* Timeline de rastreamento (para "a caminho") */
+        .rastreamento {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #FAFAFA;
+            border-radius: 14px;
+        }
+
+        .rastreamento-titulo {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #2D3436;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .rastreamento-titulo i {
+            color: #4ECDC4;
+        }
+
+        .timeline {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .timeline-ponto {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #E0E0E0;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .timeline-ponto.ativo {
+            background: #4ECDC4;
+            box-shadow: 0 0 0 4px rgba(78,205,196,0.2);
+        }
+
+        .timeline-ponto.atual {
+            background: #FF6B6B;
+            box-shadow: 0 0 0 4px rgba(255,107,107,0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 4px rgba(255,107,107,0.2); }
+            50% { box-shadow: 0 0 0 8px rgba(255,107,107,0.1); }
+        }
+
+        .timeline-linha {
+            flex: 1;
+            height: 3px;
+            background: #E0E0E0;
+            margin: 0 0.3rem;
+        }
+
+        .timeline-linha.ativa {
+            background: linear-gradient(90deg, #4ECDC4, #FF6B6B);
+        }
+
+        .timeline-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.6rem;
+            font-size: 0.75rem;
+            color: #636E72;
+        }
+
+        .timeline-labels span {
+            text-align: center;
+            flex: 1;
+        }
+
+        /* Estado vazio */
+        .carrinho-vazio {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .carrinho-vazio i {
+            font-size: 4rem;
+            color: #E0E0E0;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .carrinho-vazio h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: #2D3436;
+            margin-bottom: 0.5rem;
+        }
+
+        .carrinho-vazio p {
+            color: #636E72;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-voltar-loja {
+            padding: 0.9rem 2rem;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-voltar-loja:hover {
+            box-shadow: 0 5px 20px rgba(255,107,107,0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Resumo flutuante */
+        .resumo-pedido {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            position: sticky;
+            bottom: 2rem;
+        }
+
+        .resumo-pedido h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #2D3436;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .resumo-pedido h4 i {
+            color: #FF6B6B;
+        }
+
+        .resumo-linha {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+            color: #636E72;
+        }
+
+        .resumo-linha.total {
+            border-top: 2px solid #F0F0F0;
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #2D3436;
+        }
+
+        .btn-finalizar {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-finalizar:hover {
+            box-shadow: 0 8px 25px rgba(255,107,107,0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .toast {
+            background: white;
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            min-width: 300px;
+            animation: slideInRight 0.4s ease;
+            border-left: 4px solid #FF6B6B;
+        }
+
+        .toast-success { border-left-color: #2A9D8F; }
+        .toast-error { border-left-color: #FF6B6B; }
+
+        .toast-icon { font-size: 1.3rem; }
+        .toast-success .toast-icon { color: #2A9D8F; }
+        .toast-error .toast-icon { color: #FF6B6B; }
+
+        .toast-message { font-size: 0.9rem; font-weight: 500; }
+        .toast-close { margin-left: auto; color: #636E72; cursor: pointer; }
+        .toast-close:hover { color: #2D3436; }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .carrinho-container {
+                padding: 1rem;
+            }
+
+            .carrinho-tabs {
+                gap: 0.3rem;
+                padding: 0.3rem;
+            }
+
+            .carrinho-tab {
+                font-size: 0.75rem;
+                padding: 0.7rem 0.5rem;
+            }
+
+            .carrinho-tab span {
+                display: none;
+            }
+
+            .pedido-produto {
+                gap: 0.8rem;
+            }
+
+            .pedido-produto-img {
+                width: 70px;
+                height: 70px;
+            }
+
+            .pedido-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .timeline-labels {
+                font-size: 0.65rem;
+            }
+        }
+    </style>
+</head>
+<body class="carrinho-page">
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">MODELO</a>
+            <button class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Início</a></li>
+                <li><a href="catalogo.html" class="nav-link">Catálogo</a></li>
+                <li><a href="novidades.html" class="nav-link active">Novidades</a></li>
+                <li><a href="categorias.html" class="nav-link">Categorias</a></li>
+                <li><a href="sobre.html" class="nav-link">Sobre</a></li>
+                 <li><a href="logar.html" class="nav-link active">logar</a></li>
+                 <li><a href="carrinho.html" class="nav-link active">carrinho</a></li>
+              
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="nav-icon" onclick="focusSearch()"><i class="fas fa-search"></i></a>
+                <a href="perfil.html" class="nav-icon"><i class="fas fa-user"></i></a>
+                <a href="carrinho.html" class="nav-icon active">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cartBadge">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="carrinho-container">
+        
+        <!-- Header -->
+        <div class="carrinho-header">
+            <h1><i class="fas fa-shopping-bag" style="color: #FF6B6B;"></i> Meu Carrinho</h1>
+            <p>Acompanhe seus pedidos e compras</p>
+        </div>
+
+        <!-- Abas -->
+        <div class="carrinho-tabs">
+            <button class="carrinho-tab active" onclick="switchTab('andamento')" data-tab="andamento">
+                <i class="fas fa-clock"></i>
+                <span>Em Andamento</span>
+                <span class="badge" id="badgeAndamento">2</span>
+            </button>
+            <button class="carrinho-tab" onclick="switchTab('caminho')" data-tab="caminho">
+                <i class="fas fa-truck"></i>
+                <span>A Caminho</span>
+                <span class="badge" id="badgeCaminho">1</span>
+            </button>
+            <button class="carrinho-tab" onclick="switchTab('entregues')" data-tab="entregues">
+                <i class="fas fa-check-circle"></i>
+                <span>Entregues</span>
+                <span class="badge" id="badgeEntregues">3</span>
+            </button>
+        </div>
+
+        <!-- EM ANDAMENTO -->
+        <div class="carrinho-section active" id="tab-andamento">
+            
+            <!-- Pedido 1 -->
+            <div class="pedido-card">
+                <div class="pedido-header">
+                    <div>
+                        <div class="pedido-numero">
+                            <i class="fas fa-shopping-bag"></i>
+                            Pedido #MODELO-2026-003
+                        </div>
+                        <div class="pedido-data">Realizado em 18/05/2026</div>
+                    </div>
+                    <span class="pedido-status status-andamento">
+                        <i class="fas fa-spinner fa-spin"></i> Processando
+                    </span>
+                </div>
+                
+                <div class="pedido-produto">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=150&h=150&fit=crop" alt="Tênis" class="pedido-produto-img">
+                    <div class="pedido-produto-info">
+                        <div class="pedido-produto-nome">Tênis Sport Dynamic</div>
+                        <div class="pedido-produto-detalhes">
+                            <span><i class="fas fa-palette"></i> Vermelho</span>
+                            <span><i class="fas fa-ruler"></i> Tam. 42</span>
+                            <span><i class="fas fa-box"></i> Qtd: 1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pedido-footer">
+                    <div class="pedido-total">
+                        <small>Total:</small> R$ 459,90
+                    </div>
+                    <div class="pedido-acoes">
+                        <button class="btn-pedido btn-pedido-secondary" onclick="showToast('Pedido em separação no estoque', 'info')">
+                            <i class="fas fa-info-circle"></i> Status
+                        </button>
+                        <button class="btn-pedido btn-pedido-primary" onclick="cancelarPedido(this)">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pedido 2 -->
+            <div class="pedido-card">
+                <div class="pedido-header">
+                    <div>
+                        <div class="pedido-numero">
+                            <i class="fas fa-shopping-bag"></i>
+                            Pedido #MODELO-2026-004
+                        </div>
+                        <div class="pedido-data">Realizado em 20/05/2026</div>
+                    </div>
+                    <span class="pedido-status status-andamento">
+                        <i class="fas fa-spinner fa-spin"></i> Pagamento
+                    </span>
+                </div>
+                
+                <div class="pedido-produto">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=150&h=150&fit=crop" alt="Jaqueta" class="pedido-produto-img">
+                    <div class="pedido-produto-info">
+                        <div class="pedido-produto-nome">Jaqueta Oversized Premium</div>
+                        <div class="pedido-produto-detalhes">
+                            <span><i class="fas fa-palette"></i> Preto</span>
+                            <span><i class="fas fa-ruler"></i> Tam. M</span>
+                            <span><i class="fas fa-box"></i> Qtd: 1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pedido-footer">
+                    <div class="pedido-total">
+                        <small>Total:</small> R$ 299,90
+                    </div>
+                    <div class="pedido-acoes">
+                        <button class="btn-pedido btn-pedido-secondary" onclick="showToast('Aguardando confirmação de pagamento', 'info')">
+                            <i class="fas fa-credit-card"></i> Pagar
+                        </button>
+                        <button class="btn-pedido btn-pedido-primary" onclick="cancelarPedido(this)">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- A CAMINHO -->
+        <div class="carrinho-section" id="tab-caminho">
+            
+            <div class="pedido-card">
+                <div class="pedido-header">
+                    <div>
+                        <div class="pedido-numero">
+                            <i class="fas fa-shopping-bag"></i>
+                            Pedido #MODELO-2026-002
+                        </div>
+                        <div class="pedido-data">Realizado em 15/05/2026</div>
+                    </div>
+                    <span class="pedido-status status-caminho">
+                        <i class="fas fa-truck"></i> A Caminho
+                    </span>
+                </div>
+                
+                <div class="pedido-produto">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=150&h=150&fit=crop" alt="Vestido" class="pedido-produto-img">
+                    <div class="pedido-produto-info">
+                        <div class="pedido-produto-nome">Vestido Elegante Flow</div>
+                        <div class="pedido-produto-detalhes">
+                            <span><i class="fas fa-palette"></i> Vermelho</span>
+                            <span><i class="fas fa-ruler"></i> Tam. P</span>
+                            <span><i class="fas fa-box"></i> Qtd: 1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline de rastreamento -->
+                <div class="rastreamento">
+                    <div class="rastreamento-titulo">
+                        <i class="fas fa-route"></i> Rastreamento
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-ponto ativo"></div>
+                        <div class="timeline-linha ativa"></div>
+                        <div class="timeline-ponto ativo"></div>
+                        <div class="timeline-linha ativa"></div>
+                        <div class="timeline-ponto atual"></div>
+                        <div class="timeline-linha"></div>
+                        <div class="timeline-ponto"></div>
+                    </div>
+                    <div class="timeline-labels">
+                        <span>Separado</span>
+                        <span>Enviado</span>
+                        <span style="color: #FF6B6B; font-weight: 600;">Em trânsito</span>
+                        <span>Entregue</span>
+                    </div>
+                </div>
+
+                <div class="pedido-footer">
+                    <div class="pedido-total">
+                        <small>Total:</small> R$ 189,90
+                    </div>
+                    <div class="pedido-acoes">
+                        <button class="btn-pedido btn-pedido-secondary" onclick="showToast('Código de rastreamento: BR123456789SP', 'info')">
+                            <i class="fas fa-barcode"></i> Rastrear
+                        </button>
+                        <button class="btn-pedido btn-pedido-primary" onclick="showToast('Compra novamente adicionada ao carrinho!', 'success')">
+                            <i class="fas fa-redo"></i> Comprar Novamente
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ENTREGUES -->
+        <div class="carrinho-section" id="tab-entregues">
+            
+            <!-- Pedido 1 -->
+            <div class="pedido-card">
+                <div class="pedido-header">
+                    <div>
+                        <div class="pedido-numero">
+                            <i class="fas fa-shopping-bag"></i>
+                            Pedido #MODELO-2026-001
+                        </div>
+                        <div class="pedido-data">Entregue em 10/05/2026</div>
+                    </div>
+                    <span class="pedido-status status-entregue">
+                        <i class="fas fa-check-circle"></i> Entregue
+                    </span>
+                </div>
+                
+                <div class="pedido-produto">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=150&h=150&fit=crop" alt="Jaqueta" class="pedido-produto-img">
+                    <div class="pedido-produto-info">
+                        <div class="pedido-produto-nome">Jaqueta Oversized Premium</div>
+                        <div class="pedido-produto-detalhes">
+                            <span><i class="fas fa-palette"></i> Preto</span>
+                            <span><i class="fas fa-ruler"></i> Tam. M</span>
+                            <span><i class="fas fa-box"></i> Qtd: 1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pedido-footer">
+                    <div class="pedido-total">
+                        <small>Total:</small> R$ 299,90
+                    </div>
+                    <div class="pedido-acoes">
+                        <button class="btn-pedido btn-pedido-secondary" onclick="showToast('Detalhes do pedido', 'info')">
+                            <i class="fas fa-eye"></i> Detalhes
+                        </button>
+                        <button class="btn-pedido btn-pedido-primary" onclick="showToast('Compra novamente adicionada ao carrinho!', 'success')">
+                            <i class="fas fa-redo"></i> Comprar Novamente
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pedido 2 -->
+            <div class="pedido-card">
+                <div class="pedido-header">
+                    <div>
+                        <div class="pedido-numero">
+                            <i class="fas fa-shopping-bag"></i>
+                            Pedido #MODELO-2025-089
+                        </div>
+                        <div class="pedido-data">Entregue em 02/12/2025</div>
+                    </div>
+                    <span class="pedido-status status-entregue">
+                        <i class="fas fa-check-circle"></i> Entregue
+                    </span>
+                </div>
+                
+                <div class="pedido-produto">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=150&h=150&fit=crop" alt="Relógio" class="pedido-produto-img">
+                    <div class="pedido-produto-info">
+                        <div class="pedido-produto-nome">Relógio Minimalista Gold</div>
+                        <div class="pedido-produto-detalhes">
+                            <span><i class="fas fa-palette"></i> Dourado</span>
+                            <span><i class="fas fa-box"></i> Qtd: 1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pedido-footer">
+                    <div class="pedido-total">
+                        <small>Total:</small> R$ 129,90
+                    </div>
+                    <div class="pedido-acoes">
+                        <button class="btn-pedido btn-pedido-secondary" onclick="showToast('Avaliação enviada!', 'success')">
+                            <i class="fas fa-star"></i> Avaliar
+                        </button>
+                        <button class="btn-pedido btn-pedido-primary" onclick="showToast('Compra novamente adicionada ao carrinho!', 'success')">
+                            <i class="fas fa-redo"></i> Comprar Novamente
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pedido 3 -->
+            <div class="pedido-card">
+                <div class="pedido-header">
+                    <div>
+                        <div class="pedido-numero">
+                            <i class="fas fa-shopping-bag"></i>
+                            Pedido #MODELO-2025-076
+                        </div>
+                        <div class="pedido-data">Entregue em 15/11/2025</div>
+                    </div>
+                    <span class="pedido-status status-entregue">
+                        <i class="fas fa-check-circle"></i> Entregue
+                    </span>
+                </div>
+                
+                <div class="pedido-produto">
+                    <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=150&h=150&fit=crop" alt="Tênis" class="pedido-produto-img">
+                    <div class="pedido-produto-info">
+                        <div class="pedido-produto-nome">Tênis Urban Classic</div>
+                        <div class="pedido-produto-detalhes">
+                            <span><i class="fas fa-palette"></i> Branco</span>
+                            <span><i class="fas fa-ruler"></i> Tam. 40</span>
+                            <span><i class="fas fa-box"></i> Qtd: 1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pedido-footer">
+                    <div class="pedido-total">
+                        <small>Total:</small> R$ 349,90
+                    </div>
+                    <div class="pedido-acoes">
+                        <button class="btn-pedido btn-pedido-secondary" onclick="showToast('Detalhes do pedido', 'info')">
+                            <i class="fas fa-eye"></i> Detalhes
+                        </button>
+                        <button class="btn-pedido btn-pedido-primary" onclick="showToast('Compra novamente adicionada ao carrinho!', 'success')">
+                            <i class="fas fa-redo"></i> Comprar Novamente
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Estado vazio (exemplo para quando não houver pedidos) -->
+        <!--
+        <div class="carrinho-vazio">
+            <i class="fas fa-shopping-bag"></i>
+            <h3>Nenhum pedido por aqui</h3>
+            <p>Que tal explorar nosso catálogo e fazer sua primeira compra?</p>
+            <a href="catalogo.html" class="btn-voltar-loja">
+                <i class="fas fa-store"></i> Ir para a Loja
+            </a>
+        </div>
+        -->
+
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ===== TROCAR ABAS =====
+        function switchTab(tabName) {
+            // Atualiza botões
+            document.querySelectorAll('.carrinho-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.dataset.tab === tabName) tab.classList.add('active');
+            });
+
+            // Atualiza seções
+            document.querySelectorAll('.carrinho-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.getElementById('tab-' + tabName).classList.add('active');
+        }
+
+        // ===== CANCELAR PEDIDO =====
+        function cancelarPedido(btn) {
+            const card = btn.closest('.pedido-card');
+            
+            if (confirm('Tem certeza que deseja cancelar este pedido?')) {
+                card.style.transform = 'translateX(100px)';
+                card.style.opacity = '0';
+                
+                setTimeout(() => {
+                    card.remove();
+                    
+                    // Atualiza badge
+                    const badge = document.getElementById('badgeAndamento');
+                    badge.textContent = parseInt(badge.textContent) - 1;
+                    
+                    showToast('Pedido cancelado com sucesso', 'success');
+                    
+                    // Se ficou vazio, mostra mensagem (opcional)
+                    const secao = document.getElementById('tab-andamento');
+                    if (secao.children.length === 0) {
+                        secao.innerHTML = `
+                            <div class="carrinho-vazio">
+                                <i class="fas fa-check-circle" style="color: #2A9D8F;"></i>
+                                <h3>Todos os pedidos finalizados!</h3>
+                                <p>Nenhum pedido em andamento no momento.</p>
+                            </div>
+                        `;
+                    }
+                }, 300);
+            }
+        }
+
+        // ===== MENU MOBILE =====
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // ===== HEADER SCROLL =====
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // ===== TOAST =====
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
+            
+            toast.innerHTML = `
+                <i class="fas ${icon} toast-icon"></i>
+                <span class="toast-message">${message}</span>
+                <button class="toast-close" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>
+            `;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(30px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ===== FOCUS SEARCH =====
+        function focusSearch() {
+            showToast('Use a barra de pesquisa no catálogo!', 'info');
+            setTimeout(() => {
+                window.location.href = 'catalogo.html';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
